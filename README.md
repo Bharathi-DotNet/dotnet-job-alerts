@@ -1,6 +1,6 @@
 # Daily .NET Developer Job Alerts (100% Free via GitHub Actions)
 
-Automatically searches for fresh **.NET / C# / ASP.NET Core / .NET MAUI** developer jobs every day at **8:00 AM IST** with **zero server cost** and **zero subscription required**.
+Automatically searches for fresh **.NET / C# / ASP.NET Core / .NET MAUI** developer jobs twice daily at **9:00 AM IST** and **6:00 PM IST** with **zero server cost** and **zero subscription required**.
 
 ## How Notifications Work (100% Free)
 1. **Built-in GitHub Alerts (Zero setup):** Every run opens a GitHub Issue with the day's jobs. Watch your own repository (or install the free **GitHub Mobile** app) to get instant email + phone push notifications.

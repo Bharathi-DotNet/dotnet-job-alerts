@@ -2,8 +2,8 @@ name: Daily .NET Developer Job Alerts
 
 on:
   schedule:
-    # Runs every day at 8:00 AM IST (02:30 UTC)
-    - cron: "30 2 * * *"
+    # Runs twice daily at 9:00 AM IST (03:30 UTC) and 6:00 PM IST (12:30 UTC)
+    - cron: "30 3,12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,15 +33,22 @@ jobs:
           script: |
             const fs = require('fs');
             const body = fs.readFileSync('latest-report.md', 'utf8');
-            const today = new Date().toLocaleDateString('en-IN', {
+            const now = new Date();
+            const today = now.toLocaleDateString('en-IN', {
               timeZone: 'Asia/Kolkata',
               day: '2-digit',
               month: 'short',
               year: 'numeric'
             });
+            const timeIST = now.toLocaleTimeString('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            });
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `.NET Job Alerts — ${today}`,
+              title: `.NET Job Alerts — ${today} (${timeIST} IST)`,
               body
             });
